@@ -64,3 +64,27 @@ After implementation:
 Do not commit or push until I review the changes."
 - **Agent produced:** Fast-forwarded `work` to `origin/main`; added a responsive Housing Explorer with city/year/bedroom/price/area/garage filters, coordinate-based clickable city points, live median/count cards, city comparison, URL-synced filters, a sortable paginated results table, and light/dark mode. Added the Data & Methods section and navigation while keeping the source dataset unchanged.
 - **Checked or changed:** Confirmed `has_garage` contains only 0/1 values with no blanks in the source CSV. Independently recalculated Athens counts, means, medians and gaps. Compared the rendered page against `origin/main`: all ten existing answers and charts matched, and the Insights section remained identical. Browser checks covered all explorer controls, map selection, slider synchronization, URL restoration, comparison, ascending/descending sorting and pagination, Q7–Q10 interaction, themes, and 1365 px, 768 px and 390 px widths without horizontal overflow. JavaScript syntax and `git diff --check` passed. No commit or push was made.
+
+## 2026-12-15: Improve Housing Explorer city map
+
+- **Asked:** "Improve the existing interactive city map in the Housing Explorer section.
+
+Before editing, synchronize the work branch with the latest origin/main, preserving all existing changes.
+
+Make the following improvements:
+
+- Add a recognizable geographic outline of the United States behind the existing city markers.
+- Fix overlapping and cut-off city labels. Use hover tooltips or clickable labels to display city names clearly.
+- Ensure nearby cities can still be selected individually.
+- Preserve the existing functionality where selecting a city marker automatically filters the Housing Explorer and updates the key numbers and related results.
+- Ensure the map is readable in both light and dark modes.
+- Ensure the map adapts to mobile screens without horizontal scrolling.
+- Keep the existing website color scheme and design.
+
+Do not modify Q1–Q10, the Insights section, the dataset, calculation rules, or any unrelated features.
+
+Test the updated map, city selection, filter synchronization, dark mode, and mobile responsiveness. Document the improvement in AGENT_LOG.md.
+
+Keep the implementation simple. Do not commit or push until I review your changes."
+- **Agent produced:** Fast-forwarded `work` to the latest `origin/main`; added a locally drawn contiguous-US outline, offset clustered markers with connector lines, and clear hover, keyboard-focus, and selected-city name feedback. Kept the median-coordinate calculation and city-filter behavior.
+- **Checked or changed:** Browser-tested all 18 markers, Newberry and Savoy selection, synchronized city filter/count/median, hover name feedback, light/dark map colors, and a 375 px mobile viewport without horizontal overflow. JavaScript syntax and `git diff --check` passed. Q1–Q10, Insights, data and calculation rules were untouched; changes remain uncommitted.
