@@ -17,3 +17,50 @@ Copy this outline for each entry:
 - **Asked:** "Pull the latest main first. Read AGENTS.md and docs/data_description_sheet.md. Add an interactive city dropdown filter that allows users to select a specific city or view all cities. Update the summary statistics based on the selected city. Keep the existing bar chart, website design, data source, and $10,000 exclusion rule. Test the filter and document our AI-assisted work in AGENT_LOG.md."
 - **Agent produced:** Fast-forwarded the dashboard branch to the latest `origin/main`, added a city selector that updates the sales count, median and average for the selected city, preserved the all-city median bar chart and source citation, and kept the $10,000 minimum sale price rule. Replaced the external CSV parser dependency with a quote-aware browser parser so the CSV loads when external scripts are unavailable.
 - **Checked or changed:** Opened the page in headless Chromium and selected Davis, CA, then returned to All cities. The all-city view showed 35,402 qualifying sales, a $410,000 median and a $509,951 average; Davis showed 941 qualifying sales, an $889,000 median and a $976,896 average; returning to All cities restored the initial figures. Independently computed Davis's figures from the CSV and confirmed the bar chart remained present.
+
+## 2026-12-15: Implement Part 3 Housing Explorer
+
+- **Asked:** "Implement Part 3 of my assignment, ensuring that all ten graded requirements are fully satisfied. Prioritize functionality, accuracy, usability, and a clean, professional appearance. The website should feel cohesive rather than like a collection of unrelated features. Make reasonable design improvements where necessary, but avoid adding unrelated features or unnecessary complexity.
+
+First, synchronize the working branch with the latest main branch. Preserve all existing Q1–Q10 questions, calculations, charts, interactive controls, and the Insights section that was recently added manually through GitHub.
+
+Add an Interactive Housing Explorer section and satisfy the following ten requirements:
+
+1. **Filters and key numbers:** Add filters for city, sale year, number of bedrooms, and minimum and maximum sale price. Display median sale price and number of sales, updating automatically whenever the filters change.
+
+2. **Map filter:** Add an interactive map showing city locations using the median latitude and longitude of each city's sales. Selecting a city on the map must update the city filter and related charts and key numbers.
+
+3. **Range filter with a slider and number inputs:** Add a living-area range filter with a draggable minimum and maximum range slider and synchronized numerical inputs. Changes to either the slider or numerical inputs must automatically update the other.
+
+4. **Home feature filter:** Add a garage filter with Any, Yes, No, and Unknown options. Missing values must be treated as Unknown, not No. Inspect the dataset to determine the correct field and encoding.
+
+5. **Shareable filters:** Save the current filter settings in the page URL and restore them when someone opens a copied link. Verify that all relevant filter settings are preserved.
+
+6. **Side-by-side comparison:** Allow users to select two cities and compare their median sale prices and number of sales side by side. Present the comparison clearly and consistently.
+
+7. **Sortable table:** Include a results table with clickable column headers that sort results in ascending and descending order. Clearly indicate the active sorting direction.
+
+8. **Responsive layout:** Ensure the entire website, including existing charts, tables, maps, and controls, adapts to desktop, tablet, and mobile screens. Nothing should require sideways scrolling on a phone.
+
+9. **Light and dark modes:** Add a toggle that switches between light and dark modes. Ensure all charts, maps, tables, text, and controls remain readable in both modes.
+
+10. **Data and Methods section:** Add a clearly titled section explaining the valid-price rule, how days on market is calculated, how missing values are handled, and any other relevant calculation rules. Cite the original dataset. Preserve the existing bar, slope, and line charts to satisfy the requirement of at least three different chart types across Q1–Q10.
+
+Maintain a consistent color scheme, typography, spacing, and visual hierarchy throughout the website. Update the navigation so visitors can easily access the Housing Explorer, Q1–Q10, Insights, and Data and Methods sections.
+
+Use the existing dataset. Do not modify the original CSV or change the existing graded answers. The new explorer filters must not affect the fixed Q1–Q6 answers or interfere with the existing Q7–Q10 controls.
+
+After implementation:
+
+- Test all ten required features individually.
+- Test desktop, tablet, and mobile layouts.
+- Verify map filtering, automatic updates, slider synchronization, URL restoration, city comparisons, table sorting, and light/dark modes.
+- Verify that all existing Q1–Q10 charts and calculations remain functional and accurate.
+- Confirm that both Insights responses and their comparison table remain intact.
+- Check JavaScript syntax and run git diff --check.
+- Provide a checklist confirming which of the ten requirements have been implemented and successfully tested.
+- Report any limitations, errors, or unresolved issues.
+
+Do not commit or push until I review the changes."
+- **Agent produced:** Fast-forwarded `work` to `origin/main`; added a responsive Housing Explorer with city/year/bedroom/price/area/garage filters, coordinate-based clickable city points, live median/count cards, city comparison, URL-synced filters, a sortable paginated results table, and light/dark mode. Added the Data & Methods section and navigation while keeping the source dataset unchanged.
+- **Checked or changed:** Confirmed `has_garage` contains only 0/1 values with no blanks in the source CSV. Independently recalculated Athens counts, means, medians and gaps. Compared the rendered page against `origin/main`: all ten existing answers and charts matched, and the Insights section remained identical. Browser checks covered all explorer controls, map selection, slider synchronization, URL restoration, comparison, ascending/descending sorting and pagination, Q7–Q10 interaction, themes, and 1365 px, 768 px and 390 px widths without horizontal overflow. JavaScript syntax and `git diff --check` passed. No commit or push was made.
