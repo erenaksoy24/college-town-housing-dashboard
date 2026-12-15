@@ -20,7 +20,62 @@
 <section class="question" id="q8"><h3>Q8. Which city has the shortest median days on market in a selected price range?</h3><div class="controls"><label class="control">Minimum price ($)<input id="min8" type="number" min="0" step="1000" value="100000"></label><label class="control">Maximum price ($)<input id="max8" type="number" min="0" step="1000" value="500000"></label><button type="button" class="reset-button" id="reset8">Reset to default</button></div><p class="validation-message" id="e8" role="alert"></p><p class="answer" id="a8" aria-live="polite"></p><div class="chart-title">Median days on market by city</div><p class="chart-subtitle">Days · only sales within the entered range and with both listing and contract dates</p><div class="chart" id="c8"></div></section>
 <section class="question" id="q9"><h3>Q9. How many sales closed in each month?</h3><div class="controls"><label class="control">City<select id="city9"></select></label><label class="control">Sale year<select id="year9"></select></label><button type="button" class="reset-button" id="reset9">Reset to default</button></div><p class="validation-message" id="e9" role="alert"></p><p class="answer" id="a9" aria-live="polite"></p><div class="chart-title">Completed sales by month</div><p class="chart-subtitle">Number of rows with a sale date · all sale prices; line highlights peak month(s) · coverage is dataset-wide</p><div class="chart" id="c9"></div></section>
 <section class="question" id="q10"><h3>Q10. How far from campus are qualifying sales within budget and bedroom requirements?</h3><div class="controls"><label class="control">Campus area<select id="campus10"></select></label><label class="control">Maximum budget ($)<input id="budget10" type="number" min="0" step="1000" value="500000"></label><label class="control">Minimum bedrooms<input id="beds10" type="number" min="0" step="1" value="3"></label><button type="button" class="reset-button" id="reset10">Reset to default</button></div><p class="validation-message" id="e10" role="alert"></p><p class="answer" id="a10" aria-live="polite"></p><div class="chart-title">Qualifying sales by distance to campus</div><p class="chart-subtitle">Straight-line miles · chart shows sale counts in distance bands</p><div class="chart" id="c10"></div></section>
-<footer class="foot">Source: College-town home sales dataset, version 1.0 (2026), collected March 2026. Values are as reported by the collection source and are not verified against county records. Dataset file: <code>data/college_town_home_sales.csv</code>.</footer></main>
+<section class="question" id="insights">
+  <h2>Insights</h2>
+
+  <h3>P1. Data Quality</h3>
+
+  <p>One of the most significant data quality problems in this project was the presence of unusually high and low sale prices. The data description sheet identifies 40 sales below $10,000 and 31 sales above $5 million. These extreme values can distort averages and make comparisons between college towns misleading.</p>
+
+  <p>To address this problem, I used a valid sale-price range of $10,000 to $5,000,000, inclusive, for questions requiring valid prices. However, Q2 intentionally includes all sale prices to demonstrate the effect of extreme values on the mean and median.</p>
+
+  <p>Athens, Georgia, provides a clear example. Excluding four sales above $5 million reduces the mean sale price from $491,376.90 to $454,835.26, while the median remains unchanged at $370,000.</p>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;text-align:left;">
+      <thead style="background:#e5f1ec;">
+        <tr>
+          <th style="padding:12px;border:1px solid #dce5e7;">Metric</th>
+          <th style="padding:12px;border:1px solid #dce5e7;">All sales</th>
+          <th style="padding:12px;border:1px solid #dce5e7;">Excluding four high-price sales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce5e7;">Sale count</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">2,814</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">2,810</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce5e7;">Mean price</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">$491,376.90</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">$454,835.26</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce5e7;">Median price</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">$370,000</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">$370,000</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce5e7;">Mean above median</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">32.80%</td>
+          <td style="padding:12px;border:1px solid #dce5e7;">22.93%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>This comparison removes only the four high-price outliers rather than applying the full valid-price rule. Applying both price limits leaves 2,805 Athens sales, with a mean of $455,638.72 and a median of $370,000. These results demonstrate that the mean is more sensitive to extreme values than the median. Establishing a consistent filtering rule and communicating its exceptions makes the analysis more reliable and transparent.</p>
+
+  <h3>P2. Working with a Coding Agent</h3>
+
+  <p>I preferred using Codex to perform the analysis rather than manually using pandas or SQL in a Jupyter notebook. The biggest advantage of using Codex was the amount of time it saved. Instead of writing individual lines of code for each question, I was able to provide instructions and have Codex generate calculations, charts, and interactive features.</p>
+
+  <p>However, I learned that using a coding agent still requires reviewing its work. For example, in Q8, Codex initially did not properly report the individual observation counts for the two cities that were tied. After reviewing the results, I instructed Codex to correct this issue. Another example was Q9, where we identified that 2026 contained only partial-year data and adjusted the visualization to avoid misleading users.</p>
+
+  <p>Although using pandas or SQL manually provides more control over the analysis, I prefer using Codex because it is more efficient and allows me to focus on interpreting the results rather than writing code. Creating an interactive website would also have been considerably more challenging using a Jupyter notebook alone.</p>
+</section>
+  <footer class="foot">Source: College-town home sales dataset, version 1.0 (2026), collected March 2026. Values are as reported by the collection source and are not verified against county records. Dataset file: <code>data/college_town_home_sales.csv</code>.</footer></main>
 <script>
 (()=>{'use strict';
 const URL='data/college_town_home_sales.csv', MIN=10000, MAX=5000000, money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}), number=new Intl.NumberFormat('en-US'), months=['January','February','March','April','May','June','July','August','September','October','November','December'];
