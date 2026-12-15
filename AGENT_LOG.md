@@ -109,3 +109,26 @@ Test the changes in light and dark modes and at desktop and mobile screen sizes.
 Report the changes and testing results. Do not commit, push, or merge yet."
 - **Agent produced:** Fast-forwarded `work` to `origin/main`; bundled the open-source Open Sans font with its Apache 2.0 license for reliable local use. Added a consistent type hierarchy, spacing rules, and shared green, sage, and gold chart colors for both themes. Adjusted chart label padding and currency formatting to remove unnecessary trailing zeros.
 - **Checked or changed:** Verified local font loading, ten rendered charts, Q1/Q7 winner highlighting and both tied Q8 highlights, light/dark chart and map colors, currency labels, and desktop/tablet/mobile layouts without horizontal overflow. No browser errors occurred. JavaScript syntax and `git diff --check` passed. Source data, Q1–Q10 calculation logic, Insights, and explorer filters were not modified; changes remain uncommitted.
+
+## 2026-12-15: Design Round 3 rubric polish
+
+- **Asked:** "Sync the work branch with the latest origin/main before making changes.
+
+Complete Design Round 3, focusing on the remaining Part 4 rubric requirements:
+
+- Style all dropdowns, number inputs, sliders, and buttons consistently with the existing design in both light and dark modes.
+- Replace text arrow characters in sortable table headers with proper SVG sorting icons that indicate the active column and sorting direction.
+- Ensure controls have clear hover and keyboard focus states.
+- Verify that all charts have appropriate titles, axis labels, readable tooltips, and no overlapping or clipped labels.
+- Ensure there is a loading message while data loads and a friendly message when filters return no matching sales.
+- Verify the browser tab title, consistent capitalization, and absence of placeholder text.
+- Fix the favicon 404 if necessary.
+- Test desktop, tablet, and mobile layouts in both light and dark modes.
+
+Preserve the existing color palette, typography, calculations, dataset, Q1–Q10, Insights, map, and all Part 3 functionality.
+
+Keep the improvements focused on the rubric. Document the changes and testing in AGENT_LOG.md.
+
+Do not commit or push until I review your changes."
+- **Agent produced:** Fast-forwarded `work` to the latest `origin/main`. Added cohesive light/dark styles and hover/focus states for form controls, range sliders, and buttons; replaced table sort arrows with inline SVG direction icons and accessible sort state; added a clear empty-results table message, refreshed the browser title, and added a local SVG favicon.
+- **Checked or changed:** Verified JavaScript syntax and `git diff --check`; loaded the page and dataset in Chromium with no runtime errors or failed requests. Confirmed the loading status and loaded count, 10 rendered charts with chart titles and tooltips, ascending/descending accessible sort state, and the no-results guidance. Tested 1365 px, 768 px and 390 px widths in light and dark modes without horizontal overflow. Checked the dark dropdown visually; caught and corrected a repeated-chevron rendering issue during visual QA. No placeholder attributes or text were found. Source data, calculations, Q1–Q10, Insights, map, and explorer behavior were preserved; changes remain uncommitted.
