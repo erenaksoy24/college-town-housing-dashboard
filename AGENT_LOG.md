@@ -88,3 +88,24 @@ Test the updated map, city selection, filter synchronization, dark mode, and mob
 Keep the implementation simple. Do not commit or push until I review your changes."
 - **Agent produced:** Fast-forwarded `work` to the latest `origin/main`; added a locally drawn contiguous-US outline, offset clustered markers with connector lines, and clear hover, keyboard-focus, and selected-city name feedback. Kept the median-coordinate calculation and city-filter behavior.
 - **Checked or changed:** Browser-tested all 18 markers, Newberry and Savoy selection, synchronized city filter/count/median, hover name feedback, light/dark map colors, and a 375 px mobile viewport without horizontal overflow. JavaScript syntax and `git diff --check` passed. Q1–Q10, Insights, data and calculation rules were untouched; changes remain uncommitted.
+
+## 2026-12-15: Design Round 2 presentation polish
+
+- **Asked:** "Complete Design Round 2 of the assignment, focusing on typography, color palette, layout, and chart polish.
+
+First, synchronize the work branch with the latest origin/main.
+
+Make the following improvements:
+
+1. Typography: Use Inter or another free, open-source font. Establish a consistent visual hierarchy for headings, body text, chart labels, and captions.
+2. Color palette: Maintain the existing professional green and gold color scheme. Use consistent colors across charts, maps, and controls in both light and dark modes. Highlight the correct cities in Q1, Q7, and Q8, including all tied cities.
+3. Layout and spacing: Improve alignment, section separation, padding, and spacing throughout the website. Maintain responsiveness on desktop, tablet, and mobile.
+4. Chart polish: Ensure every chart has a clear title, appropriate axis labels, properly formatted numbers, readable tooltips, and no overlapping or truncated labels. Remove unnecessary decimal places from currency values where appropriate. Ensure all charts remain readable in dark mode.
+
+Preserve all existing calculations, Q1–Q10 answers, Insights, Housing Explorer functionality, and the improved interactive map from Round 1. Do not modify the original dataset.
+
+Test the changes in light and dark modes and at desktop and mobile screen sizes. Document the improvements in AGENT_LOG.md.
+
+Report the changes and testing results. Do not commit, push, or merge yet."
+- **Agent produced:** Fast-forwarded `work` to `origin/main`; bundled the open-source Open Sans font with its Apache 2.0 license for reliable local use. Added a consistent type hierarchy, spacing rules, and shared green, sage, and gold chart colors for both themes. Adjusted chart label padding and currency formatting to remove unnecessary trailing zeros.
+- **Checked or changed:** Verified local font loading, ten rendered charts, Q1/Q7 winner highlighting and both tied Q8 highlights, light/dark chart and map colors, currency labels, and desktop/tablet/mobile layouts without horizontal overflow. No browser errors occurred. JavaScript syntax and `git diff --check` passed. Source data, Q1–Q10 calculation logic, Insights, and explorer filters were not modified; changes remain uncommitted.
